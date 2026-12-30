@@ -508,7 +508,8 @@ Route::group(['middleware' => 'akademik_fakultas'], function () {
 Route::group(['middleware' => 'dosen'], function () {
 
     // New
-    Route::get('/dsn/usul_judul/delete/{usulan_judul_id}', 'dosen@hapus_usulan_judul');
+    Route::get('/dsn/usul_judul/delete/{usulan_judul_id}', 'dosen@hapus_usulan_judul')
+        ->middleware(\App\Http\Middleware\EnsureLecturerTitleProposalsEnabled::class);
 
     Route::get('/home', 'HomeController@index')->name('home');
     //DOSEN
@@ -547,9 +548,12 @@ Route::group(['middleware' => 'dosen'], function () {
     Route::get("/dsn/jadwal_proposal/", "dosen@jadwal_proposal");
     Route::get("/dsn/jadwal_ujianmeja/", "dosen@jadwal_ujianmeja");
 
-    Route::get('/dsn/usul_judul', 'dosen@usul_judul');
-    Route::get('/dsn/add_usul_judul', 'dosen@add_usul_judul');
-    Route::post('/dsn/usul_judul_post', 'dosen@usul_judul_post');
+    Route::get('/dsn/usul_judul', 'dosen@usul_judul')
+        ->middleware(\App\Http\Middleware\EnsureLecturerTitleProposalsEnabled::class);
+    Route::get('/dsn/add_usul_judul', 'dosen@add_usul_judul')
+        ->middleware(\App\Http\Middleware\EnsureLecturerTitleProposalsEnabled::class);
+    Route::post('/dsn/usul_judul_post', 'dosen@usul_judul_post')
+        ->middleware(\App\Http\Middleware\EnsureLecturerTitleProposalsEnabled::class);
 
     // Rekap Nilai Hasil Proposal
     Route::get("/dsn/rekap_nilai_proposal/", "dosen@rekap_nilai_proposal");
@@ -641,9 +645,12 @@ Route::group(['middleware' => 'mhs'], function () {
     Route::get("/mhs/ubah_password/", "mhs@ubah_password");
     Route::post("/mhs/ubah_password/", "mhs@ubah_password_post");
 
-    Route::get('/mhs/usulan_judul_calon_pembimbing', 'mhs@usulan_judul_calon_pembimbing');
-    Route::get('/mhs/usulan_judul_calon_pembimbing/{kode_dosen}', 'mhs@detail_usulan_judul_calon_pembimbing');
-    Route::get('/mhs/usulan_judul_anak_bimbingan', 'mhs@usulan_judul_anak_bimbingan');
+    Route::get('/mhs/usulan_judul_calon_pembimbing', 'mhs@usulan_judul_calon_pembimbing')
+        ->middleware(\App\Http\Middleware\EnsureLecturerTitleProposalsEnabled::class);
+    Route::get('/mhs/usulan_judul_calon_pembimbing/{kode_dosen}', 'mhs@detail_usulan_judul_calon_pembimbing')
+        ->middleware(\App\Http\Middleware\EnsureLecturerTitleProposalsEnabled::class);
+    Route::get('/mhs/usulan_judul_anak_bimbingan', 'mhs@usulan_judul_anak_bimbingan')
+        ->middleware(\App\Http\Middleware\EnsureLecturerTitleProposalsEnabled::class);
     Route::get('/mhs/usulan_judul_semua_mahasiswa', 'mhs@usulan_judul_semua_mahasiswa');
 
     Route::get('/mhs/detailhasil_proposal/{kode_dosen}/{reg_id}/{pendaftaran_id}/{nim}/{status}', 'mhs@detail_hasil_proposal');

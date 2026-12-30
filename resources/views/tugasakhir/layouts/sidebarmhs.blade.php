@@ -76,7 +76,9 @@
                 Usulan Judul
             </a>
             <ul class="submenu">
-                <li><a href="{{url('mhs/usulan_judul_calon_pembimbing')}}">Usulan Judul Calon Pembimbing</a></li>
+                @if (config('thesis.lecturer_title_proposals_enabled', false))
+                    <li><a href="{{url('mhs/usulan_judul_calon_pembimbing')}}">Usulan Judul Calon Pembimbing</a></li>
+                @endif
                 {{-- <li><a href="{{url('mhs/usulan_judul_anak_bimbingan')}}">Usulan Dosen Pembimbing</a></li> --}}
                 <li><a href="{{url('mhs/usulan_judul_semua_mahasiswa')}}">Usulan Judul Semua Mahasiswa</a></li>
             </ul>

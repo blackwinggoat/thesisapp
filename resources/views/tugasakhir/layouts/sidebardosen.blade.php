@@ -59,12 +59,14 @@
                 Request Pembimbingan
             </a>
         </li>
-        <li>
-            <a href="{{ url('dsn/usul_judul') }}">
-                <i class="fa fa-lightbulb-o icon-sidebar"></i>
-                Usul Judul
-            </a>
-        </li>
+        @if (config('thesis.lecturer_title_proposals_enabled', false))
+            <li>
+                <a href="{{ url('dsn/usul_judul') }}">
+                    <i class="fa fa-lightbulb-o icon-sidebar"></i>
+                    Usul Judul
+                </a>
+            </li>
+        @endif
         <li>
             <a href="#fakelink">
                 <i class="fa fa-calendar icon-sidebar"></i>
